@@ -1,0 +1,23 @@
+{
+  "description": "Chronological trajectory split for model 75. Split before forming overlapping windows.",
+  "status": "fixed_initial_split; final test not evaluated",
+  "source_manifest": "data/raw/netease_75/manifest.json",
+  "splits": {
+    "train": [
+      "xcmg_data_2025-04-11-14-47-09.npz",
+      "xcmg_data_2025-04-11-14-59-52.npz",
+      "xcmg_data_2025-04-11-15-17-03.npz",
+      "xcmg_data_2025-04-11-15-38-07.npz",
+      "xcmg_data_2025-04-11-15-50-29.npz",
+      "xcmg_data_2025-04-11-16-05-27.npz"
+    ],
+    "validation": [
+      "xcmg_data_2025-04-11-16-19-38.npz",
+      "xcmg_data_2025-04-11-16-51-51.npz"
+    ],
+    "test": [
+      "xcmg_data_2025-04-11-17-09-11.npz",
+      "xcmg_data_2025-04-11-17-46-49.npz"
+    ]
+  }
+}

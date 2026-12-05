@@ -1,0 +1,47 @@
+{
+  "indexing": "zero-based, half-open [start,end)",
+  "applies_to": "training_window_construction_only",
+  "reason": "Separate the marked recorded-state discontinuity at frames 694 -> 695; its physical cause is unknown.",
+  "segments": {
+    "xcmg_data_2025-04-11-14-47-09.npz": [
+      [
+        0,
+        695
+      ],
+      [
+        695,
+        1068
+      ]
+    ],
+    "xcmg_data_2025-04-11-14-59-52.npz": [
+      [
+        0,
+        1072
+      ]
+    ],
+    "xcmg_data_2025-04-11-15-17-03.npz": [
+      [
+        0,
+        1034
+      ]
+    ],
+    "xcmg_data_2025-04-11-15-38-07.npz": [
+      [
+        0,
+        951
+      ]
+    ],
+    "xcmg_data_2025-04-11-15-50-29.npz": [
+      [
+        0,
+        942
+      ]
+    ],
+    "xcmg_data_2025-04-11-16-05-27.npz": [
+      [
+        0,
+        927
+      ]
+    ]
+  }
+}

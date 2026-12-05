@@ -1,0 +1,247 @@
+{
+  "frozen_on": "2026-11-15",
+  "experiment": {
+    "status": "initial_untuned_design",
+    "source_revision": "7eb0cd4011eb8b7ecbbaa4deac53378192901fad",
+    "data_directory": "data/raw/netease_75",
+    "splits_file": "data/metadata/splits.json",
+    "training_segments_file": "data/metadata/training_segments.json",
+    "joint_order": [
+      "boom",
+      "arm",
+      "bucket",
+      "swing"
+    ],
+    "input_channels": [
+      "qpos"
+    ],
+    "excluded_input_channels": [
+      "qvel",
+      "action",
+      "relative_time",
+      "images"
+    ],
+    "causal": true,
+    "time_unit": "frames",
+    "warmup_frames": 40,
+    "primary_window_length_frames": 40,
+    "secondary_window_sensitivity_frames": [
+      10,
+      20,
+      40
+    ],
+    "missingness": {
+      "affected_channels_per_trial": 1,
+      "rate_denominator": "affected_joint_frames_after_warmup",
+      "conditions": [
+        "random_matched_count",
+        "consecutive_outages"
+      ],
+      "missing_fractions": [
+        0.1,
+        0.3
+      ],
+      "outage_lengths_frames": [
+        5,
+        10,
+        20
+      ],
+      "minimum_observed_gap_between_bursts": 1,
+      "record_actual_run_lengths": true,
+      "record_outage_age_frames": true,
+      "mask_seeds": [
+        2026,
+        2027,
+        2028,
+        2029,
+        2030
+      ],
+      "same_mask_for_all_methods": true
+    },
+    "baselines": [
+      "last_observation",
+      "constant_velocity",
+      "kalman_cv"
+    ],
+    "kalman_cv": {
+      "state": "per_joint_angle_and_velocity",
+      "step_unit": "one_frame",
+      "acceleration_std_candidates_rad_per_frame2": [
+        0.001,
+        0.01,
+        0.1
+      ],
+      "observation_std_candidates_rad": [
+        0.005,
+        0.02,
+        0.05
+      ],
+      "select_parameters_on": "validation",
+      "initialization": "observed_warmup_only",
+      "on_missing": "prediction_without_measurement_update"
+    },
+    "map_candidates": {
+      "window_lengths_frames": [
+        40
+      ],
+      "basis_ranks": [
+        4,
+        8,
+        12
+      ],
+      "residual_std_floor_rad": [
+        0.005,
+        0.02,
+        0.05
+      ],
+      "residual_model": "training_projection_residual_diagonal_with_variance_floor",
+      "fit_preprocessing_on": "train",
+      "select_parameters_on": "validation"
+    },
+    "mlp": {
+      "enabled": true,
+      "framework": "pytorch",
+      "device": "cpu",
+      "role": "nonlinear_point_estimate_comparison",
+      "window_length": "shared_primary_window",
+      "hidden_layers": [
+        32
+      ],
+      "append_observation_mask": true,
+      "missing_fill": "zero_after_training_standardization",
+      "loss_on": "hidden_current_frame_angles",
+      "training_mask_seed": 17,
+      "training_shuffle_seed": 18,
+      "initialization_seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "learning_rate": 0.001,
+      "batch_size": 256,
+      "max_epochs": 100,
+      "patience_epochs": 12,
+      "early_stopping_on": "validation_trajectories",
+      "fit_preprocessing_on": "train"
+    },
+    "metrics": {
+      "evaluate_on": "artificially_hidden_angle_readings",
+      "primary": "rmse_rad",
+      "secondary": [
+        "mae_rad",
+        "interval_coverage",
+        "interval_width_rad"
+      ],
+      "interval_level": 0.95,
+      "interval_target": "hidden_recorded_qpos",
+      "interval_methods": [
+        "gaussian_map",
+        "kalman_cv"
+      ],
+      "group_by_actual_outage_age": true,
+      "aggregation_unit": "trajectory_and_mask_seed"
+    },
+    "final_test_policy": "freeze_configuration_before_scoring_test"
+  },
+  "trajectory_split": {
+    "train": [
+      "xcmg_data_2025-04-11-14-47-09.npz",
+      "xcmg_data_2025-04-11-14-59-52.npz",
+      "xcmg_data_2025-04-11-15-17-03.npz",
+      "xcmg_data_2025-04-11-15-38-07.npz",
+      "xcmg_data_2025-04-11-15-50-29.npz",
+      "xcmg_data_2025-04-11-16-05-27.npz"
+    ],
+    "validation": [
+      "xcmg_data_2025-04-11-16-19-38.npz",
+      "xcmg_data_2025-04-11-16-51-51.npz"
+    ],
+    "test": [
+      "xcmg_data_2025-04-11-17-09-11.npz",
+      "xcmg_data_2025-04-11-17-46-49.npz"
+    ]
+  },
+  "training_segments_sha256": "5bd518380390726e4710bd984ee009e0e1c76789f54665c6676fb5e0cfc677ae",
+  "train_qpos_sha256": {
+    "xcmg_data_2025-04-11-14-47-09.npz": "eb46f0c07175a58e299494fe73410b8e46841db40fbf4860d952160beca0380a",
+    "xcmg_data_2025-04-11-14-59-52.npz": "b1090d24a669c329ddc22a9a92ca7e8103cb877a979237db79bc6e09c5d302ac",
+    "xcmg_data_2025-04-11-15-17-03.npz": "a41b0da344f60daff273d56b3b1a9598bfc75e89b0bd3952673ad29a28b33932",
+    "xcmg_data_2025-04-11-15-38-07.npz": "abd01d6c888c7087c9fb94165bca64442a12d875c8ec9e059f9ae75c8012558a",
+    "xcmg_data_2025-04-11-15-50-29.npz": "122990500ff4d9c97eaee4eef385d5a54a318f2345ba4448bb5d81268ef72917",
+    "xcmg_data_2025-04-11-16-05-27.npz": "2c8075eea3483c6bd236063c08fe00f7ced60706eeb19f29aad381a1a8dc95cf"
+  },
+  "test_qpos_sha256": {
+    "xcmg_data_2025-04-11-17-09-11.npz": "6cb5ad478b74e18afade25f3f42d9f5b47d31a4b70e79d796b452f50aad0305a",
+    "xcmg_data_2025-04-11-17-46-49.npz": "3cf441ce4d8df328c6cf601f3e3d0db4bf094a63971a3b87a808d3b6db671c6c"
+  },
+  "kalman_cv": {
+    "acceleration_std_rad_per_frame2": 0.1,
+    "observation_std_rad": 0.02
+  },
+  "gaussian_map": {
+    "rank": 12,
+    "residual_std_floor_rad": 0.02
+  },
+  "mlp": {
+    "checkpoint_directory": "outputs/runs/validation_mlp_tvou47lc",
+    "checkpoints": [
+      {
+        "seed": 101,
+        "epoch": 31,
+        "sha256": "80685e8276166392a8b3c56f65f9acdec6ed97d111e9061db65e8f11600a4627"
+      },
+      {
+        "seed": 102,
+        "epoch": 48,
+        "sha256": "d1df936a6f944663cfaf183c76dfdb70d375130919c96d58ddac72ed99045b6d"
+      },
+      {
+        "seed": 103,
+        "epoch": 37,
+        "sha256": "f44d47ae5ffe394e18b72c8dda266cef7a098f6beeccbd4115f5d24dd47f5e05"
+      },
+      {
+        "seed": 104,
+        "epoch": 73,
+        "sha256": "0acd53ec09992b0c884ff5838e4d6fef9ff14d3578ee1626c8a5fa12e0c2db7e"
+      },
+      {
+        "seed": 105,
+        "epoch": 80,
+        "sha256": "e5428c92f48a0ee06e7355ec2fc1a073d251c96a62410aee6eda11f737965b05"
+      }
+    ],
+    "joint_mean_rad": [
+      0.12073450463725781,
+      -0.24092814247229408,
+      1.0096182875015491,
+      -0.07657122339348962
+    ],
+    "joint_scale_rad": [
+      0.22930781867435743,
+      0.27157230423398965,
+      0.9682914282029023,
+      0.6165093013315128
+    ],
+    "aggregation": "Mean of model scores and sample standard deviation across seeds"
+  },
+  "validation_provenance": {
+    "estimators": "outputs/runs/validation_estimators_ysgqvosr",
+    "mask_archive_sha256": "24b0a385af485a5d73a2351c491268725fbe8b9e17aefb550f900de138e3f7a7"
+  },
+  "test_mask_seed_prefix": [
+    1
+  ],
+  "interval_evaluation": "Raw marginal Gaussian intervals, without calibration or clipping",
+  "summary_aggregation": "Unweighted mean of per-trajectory, joint, and mask-seed metrics",
+  "example": {
+    "trajectory": "xcmg_data_2025-04-11-17-09-11.npz",
+    "joint": "boom",
+    "missing_fraction": 0.1,
+    "nominal_block_frames": 20,
+    "seed": 2026,
+    "run_selection": "First full-length outage in the specified mask"
+  }
+}

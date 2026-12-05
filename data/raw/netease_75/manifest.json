@@ -1,0 +1,295 @@
+{
+  "source_repository": "https://huggingface.co/datasets/fuxi-robot/excavator-motion",
+  "model_subset": "75",
+  "angle_order_from_dataset_card": [
+    "boom",
+    "arm",
+    "bucket",
+    "swing"
+  ],
+  "angle_unit_from_dataset_card": "radian",
+  "license_from_dataset_card": "CC-BY-NC-SA-4.0",
+  "files": [
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-14-47-09.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-14-47-09.hdf5",
+      "local_file": "xcmg_data_2025-04-11-14-47-09.npz",
+      "n_frames": 1068,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.0009372085332870483,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.22427475452423096,
+        -0.8234463930130005,
+        -0.3298673629760742,
+        -0.8133932948112488
+      ],
+      "state_max": [
+        0.522377073764801,
+        0.23579415678977966,
+        2.1991147994995117,
+        1.0870171785354614
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 1112489736
+    },
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-14-59-52.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-14-59-52.hdf5",
+      "local_file": "xcmg_data_2025-04-11-14-59-52.npz",
+      "n_frames": 1072,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.0009337067604064941,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.23980817198753357,
+        -0.9307840466499329,
+        -0.42533689737319946,
+        -0.8286372423171997
+      ],
+      "state_max": [
+        0.5384340882301331,
+        0.26947900652885437,
+        2.2029545307159424,
+        1.1318861246109009
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 1116656344
+    },
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-15-17-03.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-15-17-03.hdf5",
+      "local_file": "xcmg_data_2025-04-11-15-17-03.npz",
+      "n_frames": 1034,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.000968053936958313,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.23143066465854645,
+        -0.9356709718704224,
+        -0.3712315857410431,
+        -0.8164612650871277
+      ],
+      "state_max": [
+        0.5255185961723328,
+        0.22584551572799683,
+        2.201907157897949,
+        1.1287221908569336
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 1077073568
+    },
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-15-38-07.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-15-38-07.hdf5",
+      "local_file": "xcmg_data_2025-04-11-15-38-07.npz",
+      "n_frames": 951,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.0010526180267333984,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.2029818445444107,
+        -0.8957029581069946,
+        -0.3469715118408203,
+        -0.794314444065094
+      ],
+      "state_max": [
+        0.5197590589523315,
+        0.16283924877643585,
+        2.197718620300293,
+        0.8938314318656921
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 990616452
+    },
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-15-50-29.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-15-50-29.hdf5",
+      "local_file": "xcmg_data_2025-04-11-15-50-29.npz",
+      "n_frames": 942,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.0010626912117004395,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.18081609904766083,
+        -0.884881854057312,
+        -0.3933970630168915,
+        -0.7961360216140747
+      ],
+      "state_max": [
+        0.530405580997467,
+        0.13788090646266937,
+        2.2019073963165283,
+        0.7646894454956055
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 981241584
+    },
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-16-05-27.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-16-05-27.hdf5",
+      "local_file": "xcmg_data_2025-04-11-16-05-27.npz",
+      "n_frames": 927,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.0010799169540405273,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.1724385917186737,
+        -0.7967429161071777,
+        -0.3380701541900635,
+        -0.7814673185348511
+      ],
+      "state_max": [
+        0.4991641640663147,
+        0.10122915357351303,
+        2.197369337081909,
+        0.7170401215553284
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 965616804
+    },
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-16-19-38.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-16-19-38.hdf5",
+      "local_file": "xcmg_data_2025-04-11-16-19-38.npz",
+      "n_frames": 936,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.0010695159435272217,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.18971730768680573,
+        -0.8408995866775513,
+        -0.3626796305179596,
+        -0.7941226959228516
+      ],
+      "state_max": [
+        0.5361651182174683,
+        0.16859887540340424,
+        2.2005112171173096,
+        0.7243265509605408
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 974991672
+    },
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-16-51-51.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-16-51-51.hdf5",
+      "local_file": "xcmg_data_2025-04-11-16-51-51.npz",
+      "n_frames": 919,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.001089334487915039,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.16528268158435822,
+        -0.7988371253013611,
+        -0.45256397128105164,
+        -0.8054357767105103
+      ],
+      "state_max": [
+        0.4927064776420593,
+        0.15428704023361206,
+        2.200685739517212,
+        0.6537634134292603
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 957283588
+    },
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-17-09-11.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-17-09-11.hdf5",
+      "local_file": "xcmg_data_2025-04-11-17-09-11.npz",
+      "n_frames": 889,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.001126125454902649,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.16912242770195007,
+        -0.8260642290115356,
+        -0.39234989881515503,
+        -0.8003544807434082
+      ],
+      "state_max": [
+        0.487295925617218,
+        0.184830442070961,
+        2.2031290531158447,
+        0.6584612727165222
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 926034028
+    },
+    {
+      "source_path": "data/75/xcmg_data_2025-04-11-17-46-49.hdf5",
+      "source_url": "https://huggingface.co/datasets/fuxi-robot/excavator-motion/resolve/main/data/75/xcmg_data_2025-04-11-17-46-49.hdf5",
+      "local_file": "xcmg_data_2025-04-11-17-46-49.npz",
+      "n_frames": 941,
+      "qpos_dtype": "float32",
+      "relative_time_start": 0.0,
+      "relative_time_end": 1.0,
+      "median_time_increment": 0.0010638236999511719,
+      "nonpositive_time_increments": 0,
+      "state_min": [
+        -0.1679006963968277,
+        -0.7208209037780762,
+        -0.35255667567253113,
+        -0.8160777688026428
+      ],
+      "state_max": [
+        0.5183627605438232,
+        0.158999502658844,
+        2.1973695755004883,
+        0.6065935492515564
+      ],
+      "bytes_transferred": 65536,
+      "original_hdf5_bytes": 980199932
+    }
+  ],
+  "errors": [],
+  "proposed_split": {
+    "train": [
+      "xcmg_data_2025-04-11-14-47-09.npz",
+      "xcmg_data_2025-04-11-14-59-52.npz",
+      "xcmg_data_2025-04-11-15-17-03.npz",
+      "xcmg_data_2025-04-11-15-38-07.npz",
+      "xcmg_data_2025-04-11-15-50-29.npz",
+      "xcmg_data_2025-04-11-16-05-27.npz"
+    ],
+    "validation": [
+      "xcmg_data_2025-04-11-16-19-38.npz",
+      "xcmg_data_2025-04-11-16-51-51.npz"
+    ],
+    "test": [
+      "xcmg_data_2025-04-11-17-09-11.npz",
+      "xcmg_data_2025-04-11-17-46-49.npz"
+    ]
+  },
+  "limitations": [
+    "Only one excavator model is extracted; no cross-model generalization has been tested.",
+    "Separate files can share site/day conditions; trajectory holdout is not site holdout.",
+    "Missingness is to be injected; these are not annotated real sensor failures.",
+    "qvel and action must not be used to replace masked qpos without establishing independence and causal availability.",
+    "No model training, validation scoring, or final-test evaluation has been performed.",
+    "The swing angle may require angular unwrapping checks before differences are interpreted.",
+    "relative_time is normalized to [0,1] for these trajectories, not seconds; use frame counts or independently verified timing."
+  ],
+  "total_frames": 9679,
+  "total_bytes_transferred": 655360,
+  "inspection_date": "2026-11-10"
+}
